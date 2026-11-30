@@ -4,7 +4,8 @@ import { useState, useMemo, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { m } from 'framer-motion'
-import { Search, Calendar, ChevronDown, ArrowRight } from 'lucide-react'
+import { useSearchParams } from 'next/navigation'
+import { Search, Calendar, ChevronDown, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
 import type { Conteudo, Categoria } from '@/lib/sanity'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -67,6 +68,74 @@ function ConteudoCard({ conteudo, index }: { conteudo: Conteudo; index: number }
   )
 }
 
+const POR_PAGINA = 9
+
+/** Números a exibir: sempre 1, última e vizinhas da atual; "…" nos saltos. */
+function paginasVisiveis(atual: number, total: number): (number | '…')[] {
+  const set = new Set([1, total, atual - 1, atual, atual + 1].filter(n => n >= 1 && n <= total))
+  const nums = Array.from(set).sort((a, b) => a - b)
+  const out: (number | '…')[] = []
+  nums.forEach((n, i) => {
+    if (i > 0 && n - nums[i - 1] > 1) out.push('…')
+    out.push(n)
+  })
+  return out
+}
+
+function Paginacao({
+  atual,
+  total,
+  href,
+  onChange,
+}: {
+  atual: number
+  total: number
+  href: (p: number) => string
+  onChange: (p: number) => void
+}) {
+  if (total <= 1) return null
+  const base =
+    'min-w-[2.5rem] h-10 px-3 flex items-center justify-center rounded-sm border text-sm font-roboto transition-colors'
+  const link = (p: number, children: React.ReactNode, label: string, extra = '') => (
+    <a
+      href={href(p)}
+      aria-label={label}
+      aria-current={p === atual ? 'page' : undefined}
+      onClick={e => {
+        e.preventDefault()
+        onChange(p)
+      }}
+      className={`${base} ${extra}`}
+    >
+      {children}
+    </a>
+  )
+  return (
+    <nav aria-label="Paginação" className="mt-12 flex flex-wrap items-center justify-center gap-2">
+      {atual > 1 &&
+        link(atual - 1, <ChevronLeft size={16} />, 'Página anterior', 'border-gray-200 bg-white text-gray-600 hover:border-brand-highlight')}
+      {paginasVisiveis(atual, total).map((p, i) =>
+        p === '…' ? (
+          <span key={`e${i}`} className="px-1 text-gray-400 font-roboto">…</span>
+        ) : (
+          <span key={p}>
+            {link(
+              p,
+              p,
+              `Página ${p}`,
+              p === atual
+                ? 'border-brand-secondary bg-brand-secondary text-black font-medium'
+                : 'border-gray-200 bg-white text-gray-600 hover:border-brand-highlight'
+            )}
+          </span>
+        )
+      )}
+      {atual < total &&
+        link(atual + 1, <ChevronRight size={16} />, 'Próxima página', 'border-gray-200 bg-white text-gray-600 hover:border-brand-highlight')}
+    </nav>
+  )
+}
+
 interface Props {
   conteudos: Conteudo[]
   categorias: Categoria[]
@@ -78,6 +147,8 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
   const [categoriaAtiva, setCategoriaAtiva] = useState<string | null>(null)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLElement>(null)
+  const searchParams = useSearchParams()
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -101,6 +172,31 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
       return matchSearch && matchCategoria
     })
   }, [conteudos, search, categoriaAtiva])
+
+  const totalPaginas = Math.max(1, Math.ceil(filtered.length / POR_PAGINA))
+  const paginaUrl = Number.parseInt(searchParams.get('pagina') ?? '', 10)
+  const pagina = Number.isFinite(paginaUrl) ? Math.min(Math.max(paginaUrl, 1), totalPaginas) : 1
+  const visiveis = filtered.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA)
+
+  function hrefPagina(p: number) {
+    const params = new URLSearchParams(searchParams.toString())
+    if (p <= 1) params.delete('pagina')
+    else params.set('pagina', String(p))
+    const qs = params.toString()
+    return qs ? `/conteudos?${qs}` : '/conteudos'
+  }
+
+  // pushState/replaceState nativos ficam sincronizados com useSearchParams no App Router.
+  function irParaPagina(p: number) {
+    window.history.pushState(null, '', hrefPagina(p))
+    const top = gridRef.current?.getBoundingClientRect().top
+    if (top !== undefined) window.scrollTo({ top: window.scrollY + top - 160, behavior: 'smooth' })
+  }
+
+  // Mudou busca ou categoria: volta para a página 1.
+  function voltarParaPrimeira() {
+    if (searchParams.get('pagina')) window.history.replaceState(null, '', hrefPagina(1))
+  }
 
   const categoriaLabel = categoriaAtiva
     ? categorias.find(c => c.slug.current === categoriaAtiva)?.titulo
@@ -146,7 +242,7 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
               type="text"
               placeholder="Buscar conteúdos..."
               value={search}
-              onChange={e => setSearch(e.target.value)}
+              onChange={e => { setSearch(e.target.value); voltarParaPrimeira() }}
               className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-sm text-sm font-roboto text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-brand-highlight focus:ring-1 focus:ring-brand-highlight/30 transition-colors"
             />
           </div>
@@ -166,7 +262,7 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
               {dropdownOpen && (
                 <div className="absolute right-0 mt-1 w-full bg-white border border-gray-200 rounded-sm shadow-lg z-10 overflow-hidden">
                   <button
-                    onClick={() => { setCategoriaAtiva(null); setDropdownOpen(false) }}
+                    onClick={() => { setCategoriaAtiva(null); setDropdownOpen(false); voltarParaPrimeira() }}
                     className={`w-full text-left px-4 py-2.5 text-sm font-roboto hover:bg-brand-light transition-colors ${!categoriaAtiva ? 'text-brand-secondary font-medium' : 'text-gray-700'}`}
                   >
                     Todas as categorias
@@ -174,7 +270,7 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
                   {categorias.map(c => (
                     <button
                       key={c._id}
-                      onClick={() => { setCategoriaAtiva(c.slug.current); setDropdownOpen(false) }}
+                      onClick={() => { setCategoriaAtiva(c.slug.current); setDropdownOpen(false); voltarParaPrimeira() }}
                       className={`w-full text-left px-4 py-2.5 text-sm font-roboto hover:bg-brand-light transition-colors ${categoriaAtiva === c.slug.current ? 'text-brand-secondary font-medium' : 'text-gray-700'}`}
                     >
                       {c.titulo}
@@ -188,7 +284,7 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
       </section>
 
       {/* Grid */}
-      <section className="bg-brand-light min-h-[60vh]">
+      <section ref={gridRef} className="bg-brand-light min-h-[60vh]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
           {filtered.length === 0 ? (
             <div className="text-center py-24">
@@ -199,7 +295,7 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
               </p>
               {(search || categoriaAtiva) && (
                 <button
-                  onClick={() => { setSearch(''); setCategoriaAtiva(null) }}
+                  onClick={() => { setSearch(''); setCategoriaAtiva(null); voltarParaPrimeira() }}
                   className="text-brand-secondary font-roboto text-sm hover:underline"
                 >
                   Limpar filtros
@@ -207,11 +303,14 @@ export default function ConteudosHomeClient({ conteudos, categorias, initialSear
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((c, i) => (
-                <ConteudoCard key={c._id} conteudo={c} index={i} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visiveis.map((c, i) => (
+                  <ConteudoCard key={c._id} conteudo={c} index={i} />
+                ))}
+              </div>
+              <Paginacao atual={pagina} total={totalPaginas} href={hrefPagina} onChange={irParaPagina} />
+            </>
           )}
         </div>
       </section>
