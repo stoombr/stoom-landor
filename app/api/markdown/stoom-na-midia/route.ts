@@ -7,7 +7,7 @@ export async function GET() {
   const lines = [
     '# Stoom na Mídia | Stoom',
     '',
-    '> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/stoom-na-midia',
+    '> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/stoom-na-midia',
     '',
     '## Stoom na Mídia',
     '',

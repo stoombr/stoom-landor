@@ -19,6 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   return {
     title: `${item.empresa} | Cases de Sucesso | Stoom`,
+    alternates: { canonical: `/cases/${params.slug}` },
     description: item.descricaoCurta || `Case de sucesso: ${item.empresa}`,
     openGraph: {
       title: `${item.empresa} | Cases de Sucesso`,

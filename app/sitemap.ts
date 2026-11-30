@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { client, NO_AR } from '@/lib/sanity'
 
-const SITE_URL = 'https://stoom.com.br'
+const SITE_URL = 'https://www.stoom.com.br'
 
 async function getConteudoSlugs(): Promise<{ slug: string; updatedAt?: string }[]> {
   return client.fetch(

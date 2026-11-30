@@ -9,7 +9,7 @@ export async function GET() {
   const lines = [
     '# Conteúdos | Stoom',
     '',
-    '> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/conteudos',
+    '> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/conteudos',
     '',
     '## Artigos & novidades',
     '',

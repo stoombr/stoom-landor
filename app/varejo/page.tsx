@@ -10,10 +10,10 @@
 import type { Metadata } from 'next'
 import VarejoClient from './VarejoClient'
 
-const URL_CANONICA = 'https://stoom.com.br/varejo'
+const URL_CANONICA = 'https://www.stoom.com.br/varejo'
 const OG_IMAGE = '/thumb-stoom.webp'
 /** Absoluta para as chaves og:image:* de `other`, que o metadataBase nao resolve. */
-const OG_IMAGE_ABS = 'https://stoom.com.br' + OG_IMAGE
+const OG_IMAGE_ABS = 'https://www.stoom.com.br' + OG_IMAGE
 
 const TITULO = 'Armário inteligente para varejo | Stoom'
 

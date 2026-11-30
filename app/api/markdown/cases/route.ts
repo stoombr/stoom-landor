@@ -7,7 +7,7 @@ export async function GET() {
   const lines = [
     '# Cases de Sucesso | Stoom',
     '',
-    '> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/cases',
+    '> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/cases',
     '',
     '## Cases',
     '',

@@ -1,7 +1,7 @@
 export function homeMarkdown(): string {
   return `# Stoom | Smart Lockers e Plataforma para Gestão de Entregas
 
-> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/
+> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/
 
 ## Navegação
 
@@ -162,7 +162,7 @@ Converse com um de nossos especialistas e descubra como implementar smart locker
 export function smartLockerMarkdown(): string {
   return `# Smart Locker Stoom | Armário Inteligente para Entregas e Retiradas
 
-> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/smart-locker
+> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/smart-locker
 
 ## Smart Locker: automatize entregas e retiradas com segurança total
 
@@ -238,7 +238,7 @@ O formulário de contato é interativo e está disponível na versão HTML: [sto
 export function quemSomosMarkdown(): string {
   return `# Quem Somos | Stoom
 
-> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/institucional/quem-somos
+> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/institucional/quem-somos
 
 ## Quem somos
 
@@ -315,7 +315,7 @@ export function parceirosMarkdown(): string {
   const lines = [
     '# Parceiros | Stoom',
     '',
-    '> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/institucional/parceiros',
+    '> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/institucional/parceiros',
     '',
     '## Parceiros',
     '',

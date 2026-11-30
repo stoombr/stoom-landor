@@ -19,6 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   return {
     title: `${conteudo.titulo} | Stoom`,
+    alternates: { canonical: `/conteudos/${params.slug}` },
     description: conteudo.descricao || conteudo.titulo,
     keywords: conteudo.palavrasChave,
     openGraph: {

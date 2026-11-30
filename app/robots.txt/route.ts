@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-const SITE_URL = 'https://stoom.com.br'
+const SITE_URL = 'https://www.stoom.com.br'
 
 export function GET() {
   const body = `User-agent: *

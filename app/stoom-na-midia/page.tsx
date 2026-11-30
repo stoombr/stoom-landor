@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { m } from 'framer-motion'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
@@ -61,6 +62,12 @@ function CardMidia({ item }: { item: Midia }) {
       </div>
     </article>
   )
+}
+
+export const metadata: Metadata = {
+  title: 'Stoom na Mídia | Notícias e imprensa',
+  description: 'Veja o que a imprensa e os principais veículos do mercado falam sobre a Stoom, os smart lockers e a gestão inteligente de entregas.',
+  alternates: { canonical: '/stoom-na-midia' },
 }
 
 export default async function StoomNaMidiaPage() {

@@ -16,7 +16,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const lines = [
     `# ${caseItem.titulo}`,
     '',
-    `> Alternate markdown representation for AI agents. Human-facing page: https://stoom.com.br/cases/${slug}`,
+    `> Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/cases/${slug}`,
     '',
   ]
   if (caseItem.empresa) lines.push(`Empresa: ${caseItem.empresa}`)

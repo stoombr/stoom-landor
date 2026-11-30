@@ -13,7 +13,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const pagina = Number.parseInt((await searchParams).pagina ?? '', 10)
   const sufixo = pagina > 1 ? ` – Página ${pagina}` : ''
-  return { title: `Conteúdos${sufixo} | Stoom`, description: DESCRICAO }
+  return {
+    title: `Conteúdos${sufixo} | Stoom`,
+    description: DESCRICAO,
+    alternates: { canonical: pagina > 1 ? `/conteudos?pagina=${pagina}` : '/conteudos' },
+  }
 }
 
 export default async function ConteudosPage({

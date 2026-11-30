@@ -8,10 +8,8 @@
 // twitter NAO sao iguais a meta description: sao tres textos diferentes no
 // fonte, e continuam diferentes aqui.
 //
-// Canonical: o app/layout.tsx declara `alternates.canonical` apontando para a
-// home, e toda pagina interna herda isso quando nao declara o proprio. Declarar
-// aqui corrige o defeito para esta rota. O `metadataBase` do layout
-// (https://stoom.com.br) e quem transforma o caminho da og:image em URL
+// Canonical: cada rota declara o proprio (o layout nao declara nenhum). O `metadataBase` do layout
+// (https://www.stoom.com.br) e quem transforma o caminho da og:image em URL
 // absoluta, entao a imagem vai relativa mesmo.
 //
 // Robots: declarar `robots` substitui o do layout por inteiro, entao o bloco
@@ -21,10 +19,10 @@
 import type { Metadata } from 'next'
 import CondominioClient from './CondominioClient'
 
-const URL_CANONICA = 'https://stoom.com.br/condominio'
+const URL_CANONICA = 'https://www.stoom.com.br/condominio'
 const OG_IMAGE = '/lp-condominio/assets/og.jpg'
 /** Absoluta para as chaves og:image:* de `other`, que o metadataBase nao resolve. */
-const OG_IMAGE_ABS = 'https://stoom.com.br' + OG_IMAGE
+const OG_IMAGE_ABS = 'https://www.stoom.com.br' + OG_IMAGE
 
 const TITULO = 'Armário inteligente para condomínio | Stoom'
 

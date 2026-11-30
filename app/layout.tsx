@@ -19,7 +19,7 @@ const roboto = localFont({
   weight: '100 900',
 });
 
-const SITE_URL = 'https://stoom.com.br';
+const SITE_URL = 'https://www.stoom.com.br';
 const OG_IMAGE = `${SITE_URL}/thumb-stoom.webp`;
 
 export const metadata: Metadata = {
@@ -60,13 +60,12 @@ export const metadata: Metadata = {
     'infraestrutura logística digital',
   ],
 
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
-
+  // Sem `alternates.canonical` e sem `openGraph.url` aqui: o que o layout
+  // declara e herdado por toda pagina que nao declara o proprio, e isso fazia
+  // todas as paginas apontarem o canonical para a home (o Google as tratava
+  // como copias da home e nao indexava). Cada page.tsx declara o seu.
   openGraph: {
     type: 'website',
-    url: `${SITE_URL}/`,
     siteName: 'Stoom',
     locale: 'pt_BR',
     title: 'Stoom | Smart lockers e plataforma para gestão de entregas',
