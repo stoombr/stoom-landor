@@ -160,7 +160,7 @@ Converse com um de nossos especialistas e descubra como implementar smart locker
 }
 
 export function smartLockerMarkdown(): string {
-  return `# Smart Locker Stoom | Armário Inteligente para Entregas e Retiradas
+  return `# Smart Locker para Encomendas | Armário Inteligente Stoom
 
 > Alternate markdown representation for AI agents. Human-facing page: https://www.stoom.com.br/smart-locker
 
