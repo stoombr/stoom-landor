@@ -18,10 +18,10 @@ const md = readFileSync(arquivo, 'utf8')
 const key = () => randomBytes(6).toString('hex')
 // Categoria pelo link do CTA final (último link do texto)
 const CATEGORIA_POR_CTA = {
-  '/condominio': 'categoria-smart-lockers', // Smart Lockers
-  '/smart-locker': 'categoria-smart-lockers', // Smart Lockers
-  '/varejo': 'categoria-logistica', // Logística
-  '/#segmentos': 'categoria-tecnologia', // Tecnologia
+  '/condominio': 'categoria-condominios', // Condomínios
+  '/smart-locker': 'categoria-gestao-operacao', // Gestão da Operação
+  '/varejo': 'categoria-varejo-ecommerce', // Varejo e E-commerce
+  '/#segmentos': 'categoria-industria', // Indústria
 }
 
 function spans(texto) {

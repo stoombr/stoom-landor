@@ -1,6 +1,7 @@
 /**
  * Cria (ou atualiza) as categorias no Sanity CMS.
  * Uso: SANITY_TOKEN=<token> node scripts/create-categorias.mjs
+ * Organização por segmento desde 30/11/2026.
  */
 
 import { createClient } from '@sanity/client'
@@ -34,12 +35,31 @@ const categorias = [
     slug: { _type: 'slug', current: 'logistica' },
   },
   {
-    _id: 'categoria-tecnologia',
+    _id: 'categoria-condominios',
     _type: 'categoria',
-    titulo: 'Tecnologia',
-    slug: { _type: 'slug', current: 'tecnologia' },
+    titulo: 'Condomínios',
+    slug: { _type: 'slug', current: 'condominios' },
+  },
+  {
+    _id: 'categoria-varejo-ecommerce',
+    _type: 'categoria',
+    titulo: 'Varejo e E-commerce',
+    slug: { _type: 'slug', current: 'varejo-e-ecommerce' },
+  },
+  {
+    _id: 'categoria-industria',
+    _type: 'categoria',
+    titulo: 'Indústria',
+    slug: { _type: 'slug', current: 'industria' },
+  },
+  {
+    _id: 'categoria-gestao-operacao',
+    _type: 'categoria',
+    titulo: 'Gestão da Operação',
+    slug: { _type: 'slug', current: 'gestao-da-operacao' },
   },
 ]
+// "Tecnologia" (categoria-tecnologia) foi substituída por "Indústria" em 30/11/2026.
 
 async function run() {
   console.log('📁 Criando categorias...\n')
