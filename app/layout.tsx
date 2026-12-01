@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 import MotionProvider from '@/components/MotionProvider';
-import { jsonLdScript } from '@/lib/json-ld';
+import { jsonLdScript, SITE_URL } from '@/lib/json-ld';
 
 const outfit = localFont({
   src: './fonts/outfit-latin.woff2',
@@ -19,7 +19,6 @@ const roboto = localFont({
   weight: '100 900',
 });
 
-const SITE_URL = 'https://www.stoom.com.br';
 const OG_IMAGE = `${SITE_URL}/thumb-stoom.webp`;
 
 export const metadata: Metadata = {

@@ -22,6 +22,8 @@ export const NO_AR = `status == "publicado" && (!defined(dataPublicacao) || data
 
 export interface Conteudo {
   _id: string
+  _createdAt?: string
+  _updatedAt?: string
   titulo: string
   slug: { current: string }
   dataPublicacao: string
@@ -50,7 +52,7 @@ export async function getConteudos(): Promise<Conteudo[]> {
 export async function getConteudo(slug: string): Promise<Conteudo | null> {
   return client.fetch(
     `*[_type == "conteudo" && slug.current == $slug && ${NO_AR}][0] {
-      _id, titulo, slug, dataPublicacao, status, descricao, palavrasChave,
+      _id, _createdAt, _updatedAt, titulo, slug, dataPublicacao, status, descricao, palavrasChave,
       "heroImage": heroImage { asset->{ url }, hotspot },
       "categoria": categoria->{ _id, titulo, slug },
       corpo[] { ..., _type == "image" => { ..., asset->{ url } } }

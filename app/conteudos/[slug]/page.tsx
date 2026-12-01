@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getConteudo, getConteudos } from '@/lib/sanity'
+import { getConteudo, getConteudos, type Conteudo } from '@/lib/sanity'
+import { jsonLdScript, SITE_URL } from '@/lib/json-ld'
 import ConteudoSlugClient from './ConteudoSlugClient'
 
 export const revalidate = 60
@@ -42,5 +43,47 @@ export default async function ConteudoPage(props: { params: Promise<{ slug: stri
   const params = await props.params
   const conteudo = await getConteudo(params.slug)
   if (!conteudo || conteudo.status !== 'publicado') notFound()
-  return <ConteudoSlugClient conteudo={conteudo} />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(blogPostingJsonLd(conteudo, params.slug)) }}
+      />
+      <ConteudoSlugClient conteudo={conteudo} />
+    </>
+  )
+}
+
+const stoom = {
+  '@type': 'Organization',
+  name: 'Stoom',
+  url: SITE_URL,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/stoom-primario.svg` },
+}
+
+function blogPostingJsonLd(conteudo: Conteudo, slug: string) {
+  const url = `${SITE_URL}/conteudos/${slug}`
+  const datePublished = conteudo.dataPublicacao || conteudo._createdAt
+  // Post agendado/importado antes da data de publicação tem _updatedAt anterior a ela.
+  const dateModified =
+    conteudo._updatedAt && datePublished && new Date(conteudo._updatedAt) > new Date(datePublished)
+      ? conteudo._updatedAt
+      : datePublished
+  const image = conteudo.heroImage?.asset?.url
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: conteudo.titulo,
+    description: conteudo.descricao || conteudo.titulo,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    ...(datePublished && { datePublished, dateModified }),
+    inLanguage: 'pt-BR',
+    ...(image && { image: [image] }),
+    ...(conteudo.palavrasChave?.length && { keywords: conteudo.palavrasChave.join(', ') }),
+    ...(conteudo.categoria?.titulo && { articleSection: conteudo.categoria.titulo }),
+    author: stoom,
+    publisher: stoom,
+  }
 }
