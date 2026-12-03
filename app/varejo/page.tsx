@@ -69,11 +69,16 @@ export const metadata: Metadata = {
     'og:image:height': '630',
   },
 
+  // LP de campanha: noindex, follow. Acessivel para quem chega pelas campanhas,
+  // mas fora do indice do Google e do sitemap (ver ROTAS_FORA_DO_SITEMAP em
+  // app/sitemap.ts). NAO bloquear no robots.txt: o Google precisa rastrear a
+  // pagina para enxergar o noindex. O googleBot repete o noindex porque a tag
+  // dele, se dissesse index, seria a que o Google segue.
   robots: {
-    index: true,
+    index: false,
     follow: true,
     googleBot: {
-      index: true,
+      index: false,
       follow: true,
       'max-image-preview': 'large',
       'max-snippet': -1,
