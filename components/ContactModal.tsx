@@ -44,7 +44,7 @@ export type ContactModalProps = {
   aberto: boolean
   aoFechar: () => void
   // Valor do campo oculto "Produto de interesse" (0-1/produto). Sem valor,
-  // o campo fica vazio (ou com o que vier de ?produto= na URL).
+  // o campo é esvaziado (exceto se vier ?produto= na URL).
   produto?: string
 }
 
@@ -157,15 +157,23 @@ export default function ContactModal({ aberto, aoFechar, produto }: ContactModal
   // anexar, também checa se o form já hidratou (o id do container é o
   // instanceId do HubSpot). versaoForm nas deps: o form recriado após um
   // envio precisa receber o valor de novo.
+  //
+  // Página sem produto: grava o campo vazio ([]). Sem isso, o pré-preenchimento
+  // do HubSpot traz o produto da última conversão de um visitante conhecido
+  // (ex.: quem converteu no /smart-locker e volta pela home). Exceção: se a
+  // URL traz ?produto=, o valor da URL é respeitado.
   useEffect(() => {
-    if (!produto) return
     const container = refFormContainer.current
     if (!container) return
+
+    const temProdutoNaUrl = new URLSearchParams(window.location.search).has('produto')
+    if (!produto && temProdutoNaUrl) return
+    const valor: string | string[] = produto ?? []
 
     const api = () => (window as unknown as { HubSpotFormsV4?: HubSpotFormsV4 }).HubSpotFormsV4
 
     const preencher = (form: HubSpotFormV4 | undefined) => {
-      form?.setFieldValue('0-1/produto', produto)
+      form?.setFieldValue('0-1/produto', valor)
     }
 
     const aoFicarPronto = (evento: Event) => {
