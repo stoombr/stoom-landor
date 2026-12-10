@@ -125,7 +125,7 @@ function Badge({ label }: { label: string }) {
 
 export default function SmartLockerClient() {
   return (
-    <ContactModalProvider>
+    <ContactModalProvider produto="Smart Locker">
       <SmartLockerContent />
     </ContactModalProvider>
   )

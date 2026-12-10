@@ -14,7 +14,15 @@ type ContactModalContextValue = {
 
 const ContactModalContext = createContext<ContactModalContextValue | null>(null)
 
-export function ContactModalProvider({ children }: { children: ReactNode }) {
+// produto: valor do campo oculto "Produto de interesse" (0-1/produto) do
+// form do HubSpot. /smart-locker passa "Smart Locker"; a home não passa nada.
+export function ContactModalProvider({
+  children,
+  produto,
+}: {
+  children: ReactNode
+  produto?: string
+}) {
   const [aberto, setAberto] = useState(false)
 
   const abrirContato = useCallback(() => setAberto(true), [])
@@ -23,7 +31,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
   return (
     <ContactModalContext.Provider value={{ abrirContato }}>
       {children}
-      <ContactModal aberto={aberto} aoFechar={fecharContato} />
+      <ContactModal aberto={aberto} aoFechar={fecharContato} produto={produto} />
     </ContactModalContext.Provider>
   )
 }

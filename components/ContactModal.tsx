@@ -30,12 +30,25 @@ const HUBSPOT_FORM_ID = '6c33c565-d83e-41e5-80e7-75e316ad7c36'
 const focoVisivel =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-transparent'
 
+type HubSpotFormV4 = {
+  getInstanceId: () => string
+  setFieldValue: (nome: string, valor: string | string[]) => void
+}
+
+type HubSpotFormsV4 = {
+  getForms: () => HubSpotFormV4[]
+  getFormFromEvent: (evento: CustomEvent) => HubSpotFormV4 | undefined
+}
+
 export type ContactModalProps = {
   aberto: boolean
   aoFechar: () => void
+  // Valor do campo oculto "Produto de interesse" (0-1/produto). Sem valor,
+  // o campo fica vazio (ou com o que vier de ?produto= na URL).
+  produto?: string
 }
 
-export default function ContactModal({ aberto, aoFechar }: ContactModalProps) {
+export default function ContactModal({ aberto, aoFechar, produto }: ContactModalProps) {
   const reduzir = useReducedMotion()
 
   const [montado, setMontado] = useState(false)
@@ -135,6 +148,41 @@ export default function ContactModal({ aberto, aoFechar }: ContactModalProps) {
     observer.observe(container, { childList: true, subtree: true })
     return () => observer.disconnect()
   }, [montado, enviado, versaoForm])
+
+  // ── Campo oculto "Produto de interesse" ─────────────────────────────────
+  // Preencher o input por JS não vale: o HubSpot lê o estado interno do form
+  // no envio. Por isso o valor entra pela API oficial
+  // (HubSpotFormsV4.getFormFromEvent().setFieldValue) no evento on-ready, que
+  // o HubSpot dispara (com bubbles) no container ao hidratar o form. Ao
+  // anexar, também checa se o form já hidratou (o id do container é o
+  // instanceId do HubSpot). versaoForm nas deps: o form recriado após um
+  // envio precisa receber o valor de novo.
+  useEffect(() => {
+    if (!produto) return
+    const container = refFormContainer.current
+    if (!container) return
+
+    const api = () => (window as unknown as { HubSpotFormsV4?: HubSpotFormsV4 }).HubSpotFormsV4
+
+    const preencher = (form: HubSpotFormV4 | undefined) => {
+      form?.setFieldValue('0-1/produto', produto)
+    }
+
+    const aoFicarPronto = (evento: Event) => {
+      preencher(api()?.getFormFromEvent(evento as CustomEvent))
+    }
+
+    if (container.id) {
+      preencher(
+        api()
+          ?.getForms()
+          .find((f) => f.getInstanceId() === container.id)
+      )
+    }
+
+    container.addEventListener('hs-form-event:on-ready', aoFicarPronto)
+    return () => container.removeEventListener('hs-form-event:on-ready', aoFicarPronto)
+  }, [montado, versaoForm, produto])
 
   // ── Trava de scroll, inert no fundo e devolução do foco ─────────────────
   useEffect(() => {
