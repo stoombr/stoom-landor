@@ -102,7 +102,7 @@ export default function Hero({ aoAbrir }: HeroProps) {
             </Eyebrow>
           </div>
 
-          <h1 className="lp-rise [animation-delay:150ms] font-outfit text-[length:clamp(2.625rem,6.2vw,5.25rem)] font-bold leading-[0.98] tracking-tight text-white [text-wrap:balance]">
+          <h1 className="lp-slide font-outfit text-[length:clamp(2.625rem,6.2vw,5.25rem)] font-bold leading-[0.98] tracking-tight text-white [text-wrap:balance]">
             <span className="block">{TITULO_LINHA_1}</span>
             <span className="block">
               com <Destaque>rapidez e praticidade</Destaque>

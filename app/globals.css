@@ -114,6 +114,17 @@ textarea:-webkit-autofill:focus {
   to   { transform: scaleX(1); }
 }
 .lp-rise      { animation: lp-rise .7s cubic-bezier(.22, 1, .36, 1) both; }
+/* Entrada so com movimento, sem opacidade, para o H1 do hero. O H1 e o
+   elemento de LCP das paginas, e o Chrome nao conta pintura com opacity 0:
+   com lp-rise o LCP so era registrado no fim da animacao, depois de o GTM,
+   o HubSpot e os pixels ja terem comecado a carregar, e o PageSpeed somava
+   tudo isso ao LCP (7 a 12 s no celular). Com transform o texto ja conta
+   como pintado no primeiro quadro. */
+@keyframes lp-slide {
+  from { transform: translateY(14px); }
+  to   { transform: none; }
+}
+.lp-slide     { animation: lp-slide .7s cubic-bezier(.22, 1, .36, 1) both; }
 .lp-underline { animation: lp-underline .6s cubic-bezier(.22, 1, .36, 1) both; }
 
 /* Movimento reduzido: portado do original, vale para o site inteiro. */

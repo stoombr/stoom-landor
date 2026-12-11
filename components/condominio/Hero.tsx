@@ -151,7 +151,7 @@ export default function Hero({ aoAbrir }: HeroProps) {
           <h1
             // A escala e o `--fs-h1` do original: 42px no celular, 92px no
             // desktop largo. E a maior tipografia da pagina.
-            className="lp-rise [animation-delay:150ms] font-outfit text-[length:clamp(2.625rem,6.2vw,5.25rem)] font-bold leading-[0.98] tracking-tight text-white [text-wrap:balance]"
+            className="lp-slide font-outfit text-[length:clamp(2.625rem,6.2vw,5.25rem)] font-bold leading-[0.98] tracking-tight text-white [text-wrap:balance]"
           >
             {TITULO_ANTES}{' '}
             <span className="relative inline-block">

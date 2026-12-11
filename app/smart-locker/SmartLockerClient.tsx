@@ -3,6 +3,7 @@
 import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   AlertTriangle,
   PackageX,
@@ -140,39 +141,40 @@ function SmartLockerContent() {
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="relative bg-brand-primary pt-40 pb-28 overflow-hidden">
-        <img
+        <Image
           src="/smartlocker.webp"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          fill
+          sizes="100vw"
+          className="object-cover opacity-20"
         />
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-0 right-0 w-96 h-96 bg-brand-highlight rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-brand-secondary rounded-full blur-3xl" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
-          >
-            <h1 className="font-outfit text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          {/* Entrada em CSS e nao em framer: o framer renderiza o bloco com
+              opacity 0 no HTML do servidor e so mostra depois de hidratar, e o
+              H1 e o elemento de LCP (11,8 s no PageSpeed mobile). O H1 so
+              desliza (lp-slide, sem opacidade); o resto pode aparecer com fade. */}
+          <div className="max-w-3xl">
+            <h1 className="lp-slide font-outfit text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
               Smart Locker:{' '}
               <span className="text-brand-secondary">automatize entregas e retiradas</span>{' '}
               com segurança total
             </h1>
-            <p className="font-roboto text-xl text-white/70 leading-relaxed mb-10 max-w-2xl">
+            <p className="lp-rise [animation-delay:150ms] font-roboto text-xl text-white/70 leading-relaxed mb-10 max-w-2xl">
               Do depósito à retirada, tudo rastreado, protegido e disponível 24 horas por dia. Sem filas, sem reentregas, sem dependência de funcionários.
             </p>
             <button
               type="button"
               onClick={() => modal?.abrirContato()}
-              className="inline-flex items-center px-8 py-4 bg-brand-secondary text-black font-roboto font-semibold rounded-sm hover:bg-brand-secondary/90 transition-all hover:scale-[1.03] shadow-lg shadow-brand-secondary/25"
+              className="lp-rise [animation-delay:250ms] inline-flex items-center px-8 py-4 bg-brand-secondary text-black font-roboto font-semibold rounded-sm hover:bg-brand-secondary/90 transition-all hover:scale-[1.03] shadow-lg shadow-brand-secondary/25"
             >
               Quero um smart locker
             </button>
-          </m.div>
+          </div>
         </div>
       </section>
 
@@ -282,7 +284,7 @@ function SmartLockerContent() {
               transition={{ duration: 0.6 }}
               className="relative rounded-2xl overflow-hidden h-[420px] shadow-xl"
             >
-              <img src="/stoom-locker.webp" alt="Smart Locker Stoom em operação" className="w-full h-full object-cover" />
+              <Image src="/stoom-locker.webp" alt="Smart Locker Stoom em operação" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/70 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
                 <p className="font-outfit font-bold text-white text-lg">Acesso por QR Code ou código</p>
@@ -349,11 +351,13 @@ function SmartLockerContent() {
 
       {/* ── Case Petz ────────────────────────────────────────────────────── */}
       <section className="py-24 lg:py-32 bg-brand-primary relative overflow-hidden">
-        <img
+        <Image
           src="/petz.webp"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          fill
+          sizes="100vw"
+          className="object-cover opacity-20"
         />
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-highlight rounded-full blur-3xl" />
