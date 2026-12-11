@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useContactModal } from './ContactModalContext';
+import ContactModal from './ContactModal';
 
 const institucionalLinks = [
   { label: 'Quem somos', href: '/institucional/quem-somos' },
@@ -21,7 +22,19 @@ export default function Navbar() {
   const [isMobileInstitucionalOpen, setIsMobileInstitucionalOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
-  const modal = useContactModal();
+  const modalDaPagina = useContactModal();
+  // Páginas sem ContactModalProvider (artigos, cases, institucionais etc.):
+  // a Navbar usa um modal próprio, montado só no 1º clique para não carregar
+  // o script do HubSpot em quem nunca pede demonstração. Sem produto (campo
+  // oculto esvaziado), como nas demais páginas.
+  const [modalLocalMontado, setModalLocalMontado] = useState(false);
+  const [modalLocalAberto, setModalLocalAberto] = useState(false);
+  const modal = modalDaPagina ?? {
+    abrirContato: () => {
+      setModalLocalMontado(true);
+      setModalLocalAberto(true);
+    },
+  };
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -127,22 +140,13 @@ export default function Navbar() {
               <li><Link href="/carreiras" className={destaqueClass}>Carreiras</Link></li>
             </ul>
 
-            {modal ? (
-              <button
-                type="button"
-                onClick={() => modal.abrirContato()}
-                className="px-6 py-3 whitespace-nowrap bg-brand-secondary text-black font-roboto font-medium rounded-sm hover:bg-brand-secondary/90 transition-all hover:scale-105"
-              >
-                Solicite uma demonstração
-              </button>
-            ) : (
-              <a
-                href="/#contato"
-                className="px-6 py-3 whitespace-nowrap bg-brand-secondary text-black font-roboto font-medium rounded-sm hover:bg-brand-secondary/90 transition-all hover:scale-105"
-              >
-                Solicite uma demonstração
-              </a>
-            )}
+            <button
+              type="button"
+              onClick={() => modal.abrirContato()}
+              className="px-6 py-3 whitespace-nowrap bg-brand-secondary text-black font-roboto font-medium rounded-sm hover:bg-brand-secondary/90 transition-all hover:scale-105"
+            >
+              Solicite uma demonstração
+            </button>
 
             <div className={`w-px h-6 ${isScrolled ? 'bg-gray-200' : 'bg-white/20'}`} />
 
@@ -252,23 +256,13 @@ export default function Navbar() {
                 Carreiras
               </Link>
 
-              {modal ? (
-                <button
-                  type="button"
-                  onClick={() => { modal.abrirContato(); setIsMobileMenuOpen(false); }}
-                  className="block w-full px-6 py-3 bg-brand-secondary text-black text-center font-roboto font-medium rounded-sm"
-                >
-                  Solicitar Demonstração
-                </button>
-              ) : (
-                <a
-                  href="/#contato"
-                  className="block px-6 py-3 bg-brand-secondary text-black text-center font-roboto font-medium rounded-sm"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Solicitar Demonstração
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={() => { modal.abrirContato(); setIsMobileMenuOpen(false); }}
+                className="block w-full px-6 py-3 bg-brand-secondary text-black text-center font-roboto font-medium rounded-sm"
+              >
+                Solicitar Demonstração
+              </button>
 
               <div className="flex justify-center pt-2 pb-1">
                 <a href="https://www.landor.com.br/" target="_blank" rel="noopener noreferrer">
@@ -285,6 +279,9 @@ export default function Navbar() {
           </m.div>
         )}
       </AnimatePresence>
+      {modalLocalMontado && (
+        <ContactModal aberto={modalLocalAberto} aoFechar={() => setModalLocalAberto(false)} />
+      )}
     </m.nav>
   );
 }

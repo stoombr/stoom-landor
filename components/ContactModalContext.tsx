@@ -3,7 +3,7 @@
 // Contexto que expõe o modal de contato (HubSpot) para qualquer componente
 // dentro da home e de /smart-locker. Fora dessas páginas (Navbar aparece em
 // /cases, /conteudos etc.) o contexto não existe: useContactModal() retorna
-// null e quem chamou volta ao comportamento antigo (link para /#contato).
+// null e a Navbar abre um ContactModal próprio (montado no 1º clique).
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
 import ContactModal from './ContactModal'
